@@ -7,10 +7,13 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation3.runtime.entryProvider
+import androidx.navigation3.ui.NavDisplay
+import com.example.neza.navigation.*
+import com.example.neza.ui.screens.*
 import com.example.neza.ui.theme.NezaTheme
 
 class MainActivity : ComponentActivity() {
@@ -20,10 +23,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             NezaTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    NezaNavHost(modifier = Modifier.padding(innerPadding))
                 }
             }
         }
@@ -31,17 +31,35 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
+fun NezaNavHost(modifier: Modifier = Modifier) {
+    val navigationState = rememberNavigationState(
+        startRoute = OnboardingRoute,
+        topLevelRoutes = setOf(OnboardingRoute, HomeRoute, LoginRoute)
     )
-}
+    val navigator = remember { Navigator(navigationState) }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NezaTheme {
-        Greeting("Android")
+    val entryProvider = entryProvider {
+        entry<OnboardingRoute> { OnboardingScreen() }
+        entry<LoginRoute> { LoginScreen() }
+        entry<PersonalDataRoute> { PersonalDataScreen() }
+        entry<VehicleDataRoute> { VehicleDataScreen() }
+        entry<HomeRoute> { HomeScreen() }
+        entry<RoutePlanningRoute> { RoutePlanningScreen() }
+        entry<RouteMapRoute> { RouteMapScreen() }
+        entry<ForgotPasswordRoute> { ForgotPasswordScreen() }
+        entry<SettingsRoute> { SettingsScreen() }
+        entry<ProfileSettingsRoute> { ProfileSettingsScreen() }
+        entry<VehicleSettingsRoute> { VehicleSettingsScreen() }
+        entry<LanguageSettingsRoute> { LanguageSettingsScreen() }
+        entry<HelpRoute> { HelpScreen() }
+        entry<AboutRoute> { AboutScreen() }
+        entry<TermsRoute> { TermsScreen() }
+        entry<PrivacyRoute> { PrivacyScreen() }
     }
+
+    NavDisplay(
+        modifier = modifier,
+        entries = navigationState.toEntries(entryProvider),
+        onBack = { navigator.goBack() }
+    )
 }
