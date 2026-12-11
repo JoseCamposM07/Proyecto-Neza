@@ -10,7 +10,7 @@ import kotlinx.coroutines.flow.update
 data class ForgotPasswordUiState(
     val correo: String = "",
     val isLoading: Boolean = false,
-    val error: String? = null,
+    val error: String = "",
     val emailSent: Boolean = false
 )
 
@@ -20,7 +20,7 @@ class ForgotPasswordViewModel : ViewModel() {
     private val _uiState = MutableStateFlow(ForgotPasswordUiState())
     val uiState: StateFlow<ForgotPasswordUiState> = _uiState.asStateFlow()
 
-    fun onCorreoChange(v: String) = _uiState.update { it.copy(correo = v, error = null) }
+    fun onCorreoChange(v: String) = _uiState.update { it.copy(correo = v, error = "") }
 
     fun clearError(){
         _uiState.update { it.copy(error = "") }
@@ -33,7 +33,7 @@ class ForgotPasswordViewModel : ViewModel() {
             return
         }
 
-        _uiState.update { it.copy(isLoading = true, error = null) }
+        _uiState.update { it.copy(isLoading = true, error = "") }
 
         auth.sendPasswordResetEmail(email)
             .addOnSuccessListener {
@@ -41,8 +41,12 @@ class ForgotPasswordViewModel : ViewModel() {
             }
             .addOnFailureListener { e ->
                 _uiState.update {
-                    it.copy(isLoading = false, error = e.localizedMessage)
+                    it.copy(isLoading = false, error = e.localizedMessage ?: "Hubo un error al restablecer contraseña")
                 }
             }
+    }
+
+    fun resetForgotPasswordViewModel(){
+        _uiState.value = ForgotPasswordUiState()
     }
 }

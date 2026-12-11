@@ -6,16 +6,19 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -41,6 +44,7 @@ fun LoginScreen(
 
     LaunchedEffect(uiState.success) {
         if(uiState.success){
+            loginViewModel.resetLoginViewModel()
             onNavigateToHome()
         }
     }
@@ -57,39 +61,44 @@ fun LoginScreen(
         }
     }
 
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(text = "Login Screen", style = MaterialTheme.typography.titleLarge)
-        OutlinedTextField(
-            value = uiState.correo,
-            onValueChange = { loginViewModel.onCorreoChange(it) },
-            label = { Text("Correo") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
-        )
-        OutlinedTextField(
-            value = uiState.password,
-            onValueChange = { loginViewModel.onPasswordChange(it) },
-            label = { Text("Contraseña") },
-            visualTransformation = PasswordVisualTransformation(),
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
-        )
-        TextButton(
-            onClick = onNavigateToForgotPassword
-        ) {
-            Text("¿Olvidaste tu contraseña?")
+    Scaffold(
+        topBar = {
+            TopAppBar(title = {Text(text = "Login Screen", style = MaterialTheme.typography.titleLarge)})
         }
-        Button(
-            onClick = { loginViewModel.login() }
+    ) { innerPadding ->
+        Column(
+            modifier = Modifier.padding(innerPadding).fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Text("Iniciar sesión")
-        }
-        Button(
-            onClick = onNavigateToRegister
-        ) {
-            Text("Registrarse")
+            OutlinedTextField(
+                value = uiState.correo,
+                onValueChange = { loginViewModel.onCorreoChange(it) },
+                label = { Text("Correo") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+            )
+            OutlinedTextField(
+                value = uiState.password,
+                onValueChange = { loginViewModel.onPasswordChange(it) },
+                label = { Text("Contraseña") },
+                visualTransformation = PasswordVisualTransformation(),
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password)
+            )
+            TextButton(
+                onClick = onNavigateToForgotPassword
+            ) {
+                Text("¿Olvidaste tu contraseña?")
+            }
+            Button(
+                onClick = { loginViewModel.login() }
+            ) {
+                Text("Iniciar sesión")
+            }
+            Button(
+                onClick = onNavigateToRegister
+            ) {
+                Text("Registrarse")
+            }
         }
     }
 }

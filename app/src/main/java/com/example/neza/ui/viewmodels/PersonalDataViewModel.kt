@@ -74,5 +74,7 @@ class PersonalDataViewModel : ViewModel() {
             }
     }
 
-    fun resetSuccess() = _uiState.update { it.copy(success = false) }
+    fun resetPersonalDataViewModel(){
+        _uiState.value = PersonalDataUiState()
+    }
 }

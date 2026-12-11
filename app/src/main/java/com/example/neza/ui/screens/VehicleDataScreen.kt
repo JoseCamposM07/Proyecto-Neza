@@ -5,11 +5,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -43,47 +46,53 @@ fun VehicleDataScreen(
 
     LaunchedEffect(uiState.success) {
         if(uiState.success){
+            vehicleDataViewModel.resetVehicleDataViewModel()
             onNavigateToHome()
         }
     }
 
-    Column (
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(text = "Vehicle Data Screen", style = MaterialTheme.typography.titleLarge)
-        OutlinedTextField(
-            value = uiState.marca,
-            onValueChange = { vehicleDataViewModel.onMarcaChange(it) },
-            label = { Text("Marca") }
-        )
-        OutlinedTextField(
-            value = uiState.modelo,
-            onValueChange = { vehicleDataViewModel.onModeloChange(it) },
-            label = { Text("Modelo") }
-        )
-        OutlinedTextField(
-            value = uiState.matricula,
-            onValueChange = { vehicleDataViewModel.onMatriculaChange(it) },
-            label = { Text("Matrícula") }
-        )
-        OutlinedTextField(
-            value = uiState.anho,
-            onValueChange = { vehicleDataViewModel.onAnhoChange(it) },
-            label = { Text("Año") }
-        )
-        OutlinedTextField(
-            value = uiState.kilometraje,
-            onValueChange = { vehicleDataViewModel.onKilometrajeChange(it) },
-            label = { Text("Kilometraje") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
-        )
-        Button(
-            onClick = { vehicleDataViewModel.saveVehicle() }
-        ) {
-            Text("Confirmar datos y registrarse")
+    Scaffold(
+        topBar = {
+            TopAppBar(title = {Text(text = "Vehicle Data Screen", style = MaterialTheme.typography.titleLarge)})
         }
-        Text("Al dar click en confirmar,\nacepta nuestra política de privacidad.")
+    ) { innerPadding ->
+        Column (
+            modifier = Modifier.padding(innerPadding).fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
+            OutlinedTextField(
+                value = uiState.marca,
+                onValueChange = { vehicleDataViewModel.onMarcaChange(it) },
+                label = { Text("Marca") }
+            )
+            OutlinedTextField(
+                value = uiState.modelo,
+                onValueChange = { vehicleDataViewModel.onModeloChange(it) },
+                label = { Text("Modelo") }
+            )
+            OutlinedTextField(
+                value = uiState.matricula,
+                onValueChange = { vehicleDataViewModel.onMatriculaChange(it) },
+                label = { Text("Matrícula") }
+            )
+            OutlinedTextField(
+                value = uiState.anho,
+                onValueChange = { vehicleDataViewModel.onAnhoChange(it) },
+                label = { Text("Año") }
+            )
+            OutlinedTextField(
+                value = uiState.kilometraje,
+                onValueChange = { vehicleDataViewModel.onKilometrajeChange(it) },
+                label = { Text("Kilometraje") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            )
+            Button(
+                onClick = { vehicleDataViewModel.saveVehicle() }
+            ) {
+                Text("Confirmar datos y registrarse")
+            }
+            Text("Al dar click en confirmar,\nacepta nuestra política de privacidad.")
+        }
     }
 }

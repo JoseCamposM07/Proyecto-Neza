@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -24,47 +27,57 @@ import com.example.neza.ui.viewmodels.ForgotPasswordViewModel
 
 @Composable
 fun ForgotPasswordScreen(
-    onBack: () -> Unit,
     forgotPasswordViewModel: ForgotPasswordViewModel = viewModel()
 ) {
     val uiState by forgotPasswordViewModel.uiState.collectAsState()
     val context = LocalContext.current
 
     LaunchedEffect(uiState.error) {
-        val toast = Toast.makeText(
-            context,
-            uiState.error,
-            Toast.LENGTH_SHORT
-        )
-        toast.show()
-        forgotPasswordViewModel.clearError()
+        if(uiState.error.isNotBlank()){
+            val toast = Toast.makeText(
+                context,
+                uiState.error,
+                Toast.LENGTH_SHORT
+            )
+            toast.show()
+            forgotPasswordViewModel.clearError()
+        }
     }
 
     LaunchedEffect(uiState.emailSent) {
-        val toast = Toast.makeText(
-            context,
-            "Se le enviará un correo para restablecer su contraseña",
-            Toast.LENGTH_SHORT
-        )
-        toast.show()
+        if(uiState.emailSent){
+            val toast = Toast.makeText(
+                context,
+                "Se le enviará un correo para restablecer su contraseña",
+                Toast.LENGTH_SHORT
+            )
+            toast.show()
+        }
     }
 
-    Column (
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
-        Text(text = "Forgot Password Screen", style = MaterialTheme.typography.titleLarge)
-        OutlinedTextField(
-            value = uiState.correo,
-            onValueChange = { forgotPasswordViewModel.onCorreoChange(it) },
-            label = { Text("Correo") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
-        )
-        Button(
-            onClick = { forgotPasswordViewModel.sendResetEmail() }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {Text(text = "Forgot Password Screen", style = MaterialTheme.typography.titleLarge)},
+            )
+        }
+    ) { innerPadding ->
+        Column (
+            modifier = Modifier.padding(innerPadding).fillMaxSize(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
-            Text("Restablecer contraseña")
+            OutlinedTextField(
+                value = uiState.correo,
+                onValueChange = { forgotPasswordViewModel.onCorreoChange(it) },
+                label = { Text("Correo") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+            )
+            Button(
+                onClick = { forgotPasswordViewModel.sendResetEmail() }
+            ) {
+                Text("Restablecer contraseña")
+            }
         }
     }
 }

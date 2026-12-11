@@ -22,9 +22,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NezaTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    NezaNavHost(modifier = Modifier.padding(innerPadding))
-                }
+                NezaNavHost()
             }
         }
     }
@@ -61,15 +59,24 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
                 onNavigateToHome = { navigator.navigate(HomeRoute) }
             )
         }
-        entry<HomeRoute> { HomeScreen() }
-        entry<RoutePlanningRoute> { RoutePlanningScreen() }
-        entry<RouteMapRoute> { RouteMapScreen() }
-        entry<ForgotPasswordRoute> {
-            ForgotPasswordScreen(
-                onBack = { navigator.navigate(LoginRoute) }
+        entry<HomeRoute> {
+            HomeScreen(
+                onSettingsClick = { navigator.navigate(SettingsRoute) }
             )
         }
-        entry<SettingsRoute> { SettingsScreen() }
+        entry<RoutePlanningRoute> { RoutePlanningScreen() }
+        entry<RouteMapRoute> { RouteMapScreen() }
+        entry<ForgotPasswordRoute> { ForgotPasswordScreen() }
+        entry<SettingsRoute> {
+            SettingsScreen(
+                onProfileSettingsClick = { navigator.navigate(ProfileSettingsRoute) },
+                onVehicleSettingsClick = { navigator.navigate(VehicleSettingsRoute) },
+                onLanguageSettingsClick = { navigator.navigate(LanguageSettingsRoute) },
+                onHelpClick = { navigator.navigate(HelpRoute) },
+                onAboutClick = { navigator.navigate(AboutRoute) },
+                onNavigateToLogin = { navigator.navigate(LoginRoute) }
+            )
+        }
         entry<ProfileSettingsRoute> { ProfileSettingsScreen() }
         entry<VehicleSettingsRoute> { VehicleSettingsScreen() }
         entry<LanguageSettingsRoute> { LanguageSettingsScreen() }
