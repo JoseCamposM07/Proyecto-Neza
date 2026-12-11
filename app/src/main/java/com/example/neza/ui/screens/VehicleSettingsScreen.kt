@@ -1,10 +1,14 @@
 package com.example.neza.ui.screens
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.neza.ui.viewmodels.VehicleSettingsViewModel
 
@@ -13,7 +17,7 @@ fun VehicleSettingsScreen(
     vehicleViewModel: VehicleSettingsViewModel = viewModel()
 ) {
     val uiState by vehicleViewModel.uiState.collectAsState()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
     var showDeleteDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
@@ -22,7 +26,12 @@ fun VehicleSettingsScreen(
 
     LaunchedEffect(uiState.message) {
         if (uiState.message.isNotBlank()) {
-            snackbarHostState.showSnackbar(uiState.message)
+            val toast = Toast.makeText(
+                context,
+                uiState.message,
+                Toast.LENGTH_SHORT
+            )
+            toast.show()
             vehicleViewModel.clearMessage()
         }
     }
@@ -49,7 +58,9 @@ fun VehicleSettingsScreen(
     }
 
     Scaffold(
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+        topBar = {
+            TopAppBar(title = {Text(text = "Configurar Vehículo", style = MaterialTheme.typography.titleLarge)})
+        }
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -58,7 +69,6 @@ fun VehicleSettingsScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(text = "Configurar Vehículo", style = MaterialTheme.typography.titleLarge)
 
             if (uiState.vehicleId == null && !uiState.isLoading) {
                 Text(text = "No tienes un vehículo registrado")
@@ -75,9 +85,20 @@ fun VehicleSettingsScreen(
                 label = { Text("Modelo") }
             )
             OutlinedTextField(
-                value = uiState.placas,
-                onValueChange = { vehicleViewModel.onPlacasChange(it) },
-                label = { Text("Placas") }
+                value = uiState.matricula,
+                onValueChange = { vehicleViewModel.onMatriculaChange(it) },
+                label = { Text("Matricula") }
+            )
+            OutlinedTextField(
+                value = uiState.anho,
+                onValueChange = { vehicleViewModel.onAnhoChange(it) },
+                label = { Text("Año") },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
+            )
+            OutlinedTextField(
+                value = uiState.kilometraje,
+                onValueChange = { vehicleViewModel.onKilometrajeChange(it) },
+                label = { Text("Kilometraje") }
             )
 
             Button(

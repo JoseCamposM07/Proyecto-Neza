@@ -11,8 +11,8 @@ import kotlinx.coroutines.flow.update
 
 data class ProfileSettingsUiState(
     val nombre: String = "",
-    val apellidos: String = "",
-    val email: String = "",
+    val correo: String = "",
+    val telefono: String = "",
     val isLoading: Boolean = false,
     val message: String = "",
     val accountDeleted: Boolean = false
@@ -31,7 +31,7 @@ class ProfileSettingsViewModel : ViewModel() {
 
     fun loadUserProfile() {
         val user = auth.currentUser ?: return
-        _uiState.update { it.copy(isLoading = true, email = user.email ?: "") }
+        _uiState.update { it.copy(isLoading = true, correo = user.email ?: "") }
 
         db.collection("usuarios").document(user.uid)
             .get()
@@ -39,7 +39,7 @@ class ProfileSettingsViewModel : ViewModel() {
                 _uiState.update {
                     it.copy(
                         nombre = doc.getString("nombre") ?: "",
-                        apellidos = doc.getString("apellidos") ?: "",
+                        telefono = doc.getString("telefono") ?: "",
                         isLoading = false
                     )
                 }
@@ -52,14 +52,14 @@ class ProfileSettingsViewModel : ViewModel() {
     }
 
     fun onNombreChange(v: String) = _uiState.update { it.copy(nombre = v) }
-    fun onApellidosChange(v: String) = _uiState.update { it.copy(apellidos = v) }
+    fun onTelefonoChange(v: String) = _uiState.update { it.copy(telefono = v) }
 
     fun updateProfile() {
         val uid = auth.currentUser?.uid ?: return
         val state = _uiState.value
 
-        if (state.nombre.isBlank() || state.apellidos.isBlank()) {
-            _uiState.update { it.copy(message = "Nombre y apellidos no pueden estar vacíos") }
+        if (state.nombre.isBlank() || state.telefono.isBlank()) {
+            _uiState.update { it.copy(message = "Llene los campos con sus datos") }
             return
         }
 
@@ -67,7 +67,7 @@ class ProfileSettingsViewModel : ViewModel() {
 
         val updates = mapOf(
             "nombre" to state.nombre.trim(),
-            "apellidos" to state.apellidos.trim()
+            "telefono" to state.telefono.trim()
         )
 
         db.collection("usuarios").document(uid)

@@ -13,6 +13,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -81,7 +82,9 @@ fun ProfileSettingsScreen(
     }
 
     Scaffold (
-
+        topBar = {
+            TopAppBar(title = {Text(text = "Configurar Perfil", style = MaterialTheme.typography.titleLarge)})
+        }
     ) { innerPadding ->
         Column (
             modifier = Modifier
@@ -90,10 +93,8 @@ fun ProfileSettingsScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(text = "Configurar Perfil", style = MaterialTheme.typography.titleLarge)
-
             OutlinedTextField(
-                value = uiState.email,
+                value = uiState.correo,
                 onValueChange = {},
                 label = { Text("Correo") },
                 enabled = false
@@ -104,9 +105,9 @@ fun ProfileSettingsScreen(
                 label = { Text("Nombre") }
             )
             OutlinedTextField(
-                value = uiState.apellidos,
-                onValueChange = { profileViewModel.onApellidosChange(it) },
-                label = { Text("Apellidos") }
+                value = uiState.telefono,
+                onValueChange = { profileViewModel.onTelefonoChange(it) },
+                label = { Text("Teléfono") }
             )
 
             Button(

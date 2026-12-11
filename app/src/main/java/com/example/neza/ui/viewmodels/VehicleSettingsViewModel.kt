@@ -12,7 +12,9 @@ data class VehicleSettingsUiState(
     val vehicleId: String? = null,
     val marca: String = "",
     val modelo: String = "",
-    val placas: String = "",
+    val matricula: String = "",
+    val anho: String = "",
+    val kilometraje: String = "",
     val isLoading: Boolean = false,
     val message: String = ""
 )
@@ -44,7 +46,9 @@ class VehicleSettingsViewModel : ViewModel() {
                             vehicleId = doc.id,
                             marca = doc.getString("marca") ?: "",
                             modelo = doc.getString("modelo") ?: "",
-                            placas = doc.getString("placas") ?: "",
+                            matricula = doc.getString("matricula") ?: "",
+                            anho = doc.getString("año") ?: "",
+                            kilometraje = doc.getString("kilometraje") ?: "",
                             isLoading = false
                         )
                     }
@@ -54,7 +58,9 @@ class VehicleSettingsViewModel : ViewModel() {
                             vehicleId = null,
                             marca = "",
                             modelo = "",
-                            placas = "",
+                            matricula = "",
+                            anho = "",
+                            kilometraje = "",
                             isLoading = false
                         )
                     }
@@ -69,13 +75,16 @@ class VehicleSettingsViewModel : ViewModel() {
 
     fun onMarcaChange(v: String) = _uiState.update { it.copy(marca = v) }
     fun onModeloChange(v: String) = _uiState.update { it.copy(modelo = v) }
-    fun onPlacasChange(v: String) = _uiState.update { it.copy(placas = v.uppercase()) }
+    fun onMatriculaChange(v: String) = _uiState.update { it.copy(matricula = v.uppercase()) }
+    fun onAnhoChange(v: String) = _uiState.update { it.copy(anho = v) }
+    fun onKilometrajeChange(v: String) = _uiState.update { it.copy(kilometraje = v) }
 
     fun saveOrUpdateVehicle() {
         val uid = auth.currentUser?.uid ?: return
         val state = _uiState.value
 
-        if (state.marca.isBlank() || state.modelo.isBlank() || state.placas.isBlank()) {
+        if (state.marca.isBlank() || state.modelo.isBlank() || state.matricula.isBlank() ||
+            state.anho.isBlank() || state.kilometraje.isBlank()) {
             _uiState.update { it.copy(message = "Completa todos los campos del vehículo") }
             return
         }
@@ -85,7 +94,9 @@ class VehicleSettingsViewModel : ViewModel() {
         val data = hashMapOf(
             "marca" to state.marca.trim(),
             "modelo" to state.modelo.trim(),
-            "placas" to state.placas.trim()
+            "matricula" to state.matricula.trim(),
+            "año" to state.anho.trim(),
+            "kilometraje" to state.kilometraje.trim()
         )
 
         val vehiculosRef = db.collection("usuarios").document(uid).collection("vehiculos")
@@ -130,7 +141,9 @@ class VehicleSettingsViewModel : ViewModel() {
                         vehicleId = null,
                         marca = "",
                         modelo = "",
-                        placas = "",
+                        matricula = "",
+                        anho = "",
+                        kilometraje = "",
                         isLoading = false,
                         message = "Vehículo eliminado"
                     )
