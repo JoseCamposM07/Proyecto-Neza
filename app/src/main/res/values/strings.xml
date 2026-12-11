@@ -1,3 +1,76 @@
 <resources>
     <string name="app_name">Neza</string>
+
+    <!-- General -->
+    <string name="ok">Aceptar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="back">Regresar</string>
+    <string name="continue_button">Continuar</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_whats_new">¿Qué hay de nuevo?</string>
+    <string name="onboarding_news">Novedades</string>
+
+    <!-- Login -->
+    <string name="login_title">Iniciar sesión</string>
+    <string name="email">Correo</string>
+    <string name="password">Contraseña</string>
+    <string name="forgot_password_question">¿Olvidaste tu contraseña?</string>
+    <string name="login_button">Iniciar sesión</string>
+    <string name="register_button">Registrarse</string>
+
+    <!-- Personal Data -->
+    <string name="personal_data_title">Datos Personales</string>
+    <string name="name">Nombre</string>
+    <string name="phone">Teléfono</string>
+
+    <!-- Vehicle Data -->
+    <string name="vehicle_data_title">Datos del Vehículo</string>
+    <string name="brand">Marca</string>
+    <string name="model">Modelo</string>
+    <string name="license_plate">Matrícula</string>
+    <string name="year">Año</string>
+    <string name="mileage">Kilometraje</string>
+    <string name="confirm_and_register">Confirmar datos y registrarse</string>
+    <string name="privacy_policy_notice">Al dar clic en confirmar,\nacepta nuestra política de privacidad.</string>
+
+    <!-- Home -->
+    <string name="home_map_button">Mapa</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Configuración</string>
+    <string name="settings_profile">Configurar Perfil</string>
+    <string name="settings_vehicle">Configurar Vehículo</string>
+    <string name="settings_language">Configurar Idioma</string>
+    <string name="settings_help">Ayuda</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="logout">Cerrar Sesión</string>
+
+    <!-- Language Settings -->
+    <string name="language_settings_title">Configuración de Idioma</string>
+    <string name="language_select_description">Selecciona el idioma de tu preferencia para la aplicación</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_english">Inglés</string>
+
+    <!-- Forgot Password -->
+    <string name="forgot_password_title">Restablecer contraseña</string>
+    <string name="reset_password_button">Restablecer contraseña</string>
+    <string name="reset_password_email_sent">Se le enviará un correo para restablecer su contraseña</string>
+
+    <!-- Route Planning & Map -->
+    <string name="route_planning_title">Planificación de Ruta</string>
+    <string name="enter_destination_title">Ingresa tu destino</string>
+    <string name="destination_label">Destino</string>
+    <string name="destination_placeholder">Ingresa el destino</string>
+    <string name="start_trip_button">Comenzar viaje</string>
+    <string name="map_title">Mapa</string>
+    <string name="topbar_button_desc">Botón de navegación</string>
+
+    <!-- Other Screens -->
+    <string name="about_title">Acerca de</string>
+    <string name="help_title">Ayuda</string>
+    <string name="profile_settings_title">Configuración de Perfil</string>
+    <string name="vehicle_settings_title">Configuración de Vehículo</string>
+    <string name="terms_title">Términos y Condiciones</string>
+    <string name="privacy_title">Política de Privacidad</string>
 </resources>

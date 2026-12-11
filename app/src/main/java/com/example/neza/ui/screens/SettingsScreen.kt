@@ -1,11 +1,9 @@
 package com.example.neza.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -14,12 +12,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.neza.R
 import com.example.neza.ui.viewmodels.LogoutViewModel
 
 @Composable
@@ -41,42 +38,42 @@ fun SettingsScreen(
         }
     }
 
-    Scaffold() { innerPadding ->
+    Scaffold { innerPadding ->
         Column (
             modifier = Modifier.padding(innerPadding).fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Text(text = "Settings Screen", style = MaterialTheme.typography.titleLarge)
+            Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.titleLarge)
             Button(
                 onClick = onProfileSettingsClick
             ) {
-                Text("Configurar Perfil")
+                Text(stringResource(R.string.settings_profile))
             }
             Button(
                 onClick = onVehicleSettingsClick
             ) {
-                Text("Configurar Vehículo")
+                Text(stringResource(R.string.settings_vehicle))
             }
             Button(
                 onClick = onLanguageSettingsClick
             ) {
-                Text("Configurar Idioma")
+                Text(stringResource(R.string.settings_language))
             }
             Button(
                 onClick = onHelpClick
             ) {
-                Text("Ayuda")
+                Text(stringResource(R.string.settings_help))
             }
             Button(
                 onClick = onAboutClick
             ) {
-                Text("Acerca de")
+                Text(stringResource(R.string.settings_about))
             }
             Button(
                 onClick = { logoutViewModel.logout() }
             ) {
-                Text("Cerrar Sesión")
+                Text(stringResource(R.string.logout))
             }
         }
     }

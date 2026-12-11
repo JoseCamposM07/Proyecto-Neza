@@ -1,12 +1,9 @@
 package com.example.neza
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -16,7 +13,7 @@ import com.example.neza.navigation.*
 import com.example.neza.ui.screens.*
 import com.example.neza.ui.theme.NezaTheme
 
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -61,12 +58,13 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
         }
         entry<HomeRoute> {
             HomeScreen(
+                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute) },
                 onSettingsClick = { navigator.navigate(SettingsRoute) }
             )
         }
-        entry<RoutePlanningRoute> { RoutePlanningScreen() }
-        entry<RouteMapRoute> { RouteMapScreen() }
-        entry<ForgotPasswordRoute> { ForgotPasswordScreen() }
+        entry<ForgotPasswordRoute> {
+            ForgotPasswordScreen()
+        }
         entry<SettingsRoute> {
             SettingsScreen(
                 onProfileSettingsClick = { navigator.navigate(ProfileSettingsRoute) },
@@ -75,23 +73,16 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
                 onHelpClick = { navigator.navigate(HelpRoute) },
                 onAboutClick = { navigator.navigate(AboutRoute) },
                 onNavigateToLogin = { navigator.navigate(LoginRoute) }
-                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute)}
             )
         }
         entry<RoutePlanningRoute> {
             RoutePlanningScreen(
-                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute)}
+                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute) }
             )
         }
         entry<RouteMapRoute> {
             RouteMapScreen(
-                onNavigateToRoutePlanningRoute = {navigator.navigate(RoutePlanningRoute)}
-            )
-        }
-
-        entry<ForgotPasswordRoute> {
-            ForgotPasswordScreen(
-                onBack = { navigator.navigate(LoginRoute) }
+                onNavigateToRoutePlanningRoute = { navigator.navigate(RoutePlanningRoute) }
             )
         }
         entry<ProfileSettingsRoute> { ProfileSettingsScreen() }

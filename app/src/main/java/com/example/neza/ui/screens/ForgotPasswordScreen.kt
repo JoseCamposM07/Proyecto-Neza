@@ -1,14 +1,13 @@
 package com.example.neza.ui.screens
 
-import android.graphics.Paint
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -21,16 +20,20 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.neza.R
 import com.example.neza.ui.viewmodels.ForgotPasswordViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ForgotPasswordScreen(
     forgotPasswordViewModel: ForgotPasswordViewModel = viewModel()
 ) {
     val uiState by forgotPasswordViewModel.uiState.collectAsState()
     val context = LocalContext.current
+    val emailSentToastMsg = stringResource(R.string.reset_password_email_sent)
 
     LaunchedEffect(uiState.error) {
         if(uiState.error.isNotBlank()){
@@ -48,7 +51,7 @@ fun ForgotPasswordScreen(
         if(uiState.emailSent){
             val toast = Toast.makeText(
                 context,
-                "Se le enviará un correo para restablecer su contraseña",
+                emailSentToastMsg,
                 Toast.LENGTH_SHORT
             )
             toast.show()
@@ -58,7 +61,7 @@ fun ForgotPasswordScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = {Text(text = "Forgot Password Screen", style = MaterialTheme.typography.titleLarge)},
+                title = { Text(text = stringResource(R.string.forgot_password_title), style = MaterialTheme.typography.titleLarge) }
             )
         }
     ) { innerPadding ->
@@ -70,13 +73,13 @@ fun ForgotPasswordScreen(
             OutlinedTextField(
                 value = uiState.correo,
                 onValueChange = { forgotPasswordViewModel.onCorreoChange(it) },
-                label = { Text("Correo") },
+                label = { Text(stringResource(R.string.email)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
             )
             Button(
                 onClick = { forgotPasswordViewModel.sendResetEmail() }
             ) {
-                Text("Restablecer contraseña")
+                Text(stringResource(R.string.reset_password_button))
             }
         }
     }

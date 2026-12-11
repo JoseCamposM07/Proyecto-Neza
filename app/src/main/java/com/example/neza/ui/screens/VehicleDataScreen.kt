@@ -2,12 +2,12 @@ package com.example.neza.ui.screens
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -20,10 +20,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.neza.R
 import com.example.neza.ui.viewmodels.VehicleDataViewModel
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun VehicleDataScreen(
     onNavigateToHome: () -> Unit,
@@ -53,7 +57,7 @@ fun VehicleDataScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(title = {Text(text = "Vehicle Data Screen", style = MaterialTheme.typography.titleLarge)})
+            TopAppBar(title = { Text(text = stringResource(R.string.vehicle_data_title), style = MaterialTheme.typography.titleLarge) })
         }
     ) { innerPadding ->
         Column (
@@ -64,35 +68,38 @@ fun VehicleDataScreen(
             OutlinedTextField(
                 value = uiState.marca,
                 onValueChange = { vehicleDataViewModel.onMarcaChange(it) },
-                label = { Text("Marca") }
+                label = { Text(stringResource(R.string.brand)) }
             )
             OutlinedTextField(
                 value = uiState.modelo,
                 onValueChange = { vehicleDataViewModel.onModeloChange(it) },
-                label = { Text("Modelo") }
+                label = { Text(stringResource(R.string.model)) }
             )
             OutlinedTextField(
                 value = uiState.matricula,
                 onValueChange = { vehicleDataViewModel.onMatriculaChange(it) },
-                label = { Text("Matrícula") }
+                label = { Text(stringResource(R.string.license_plate)) }
             )
             OutlinedTextField(
                 value = uiState.anho,
                 onValueChange = { vehicleDataViewModel.onAnhoChange(it) },
-                label = { Text("Año") }
+                label = { Text(stringResource(R.string.year)) }
             )
             OutlinedTextField(
                 value = uiState.kilometraje,
                 onValueChange = { vehicleDataViewModel.onKilometrajeChange(it) },
-                label = { Text("Kilometraje") },
+                label = { Text(stringResource(R.string.mileage)) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
             )
             Button(
                 onClick = { vehicleDataViewModel.saveVehicle() }
             ) {
-                Text("Confirmar datos y registrarse")
+                Text(stringResource(R.string.confirm_and_register))
             }
-            Text("Al dar click en confirmar,\nacepta nuestra política de privacidad.")
+            Text(
+                text = stringResource(R.string.privacy_policy_notice),
+                textAlign = TextAlign.Center
+            )
         }
     }
 }

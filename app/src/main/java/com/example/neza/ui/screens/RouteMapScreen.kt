@@ -1,29 +1,26 @@
 package com.example.neza.ui.screens
 
-import android.R.attr.icon
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowBackIosNew
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.neza.R
 import org.osmdroid.config.Configuration
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
@@ -43,12 +40,12 @@ fun MapScreen(nav: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = {Text("Mapa")},
+                title = { Text(stringResource(R.string.map_title)) },
                 actions = {
                     IconButton(onClick = nav) {
                         Icon(
                             imageVector = Icons.Default.Place,
-                            contentDescription = "Boton topbar"
+                            contentDescription = stringResource(R.string.topbar_button_desc)
                         )
                     }
                 }
