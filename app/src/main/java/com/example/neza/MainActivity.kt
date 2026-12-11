@@ -75,6 +75,23 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
                 onHelpClick = { navigator.navigate(HelpRoute) },
                 onAboutClick = { navigator.navigate(AboutRoute) },
                 onNavigateToLogin = { navigator.navigate(LoginRoute) }
+                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute)}
+            )
+        }
+        entry<RoutePlanningRoute> {
+            RoutePlanningScreen(
+                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute)}
+            )
+        }
+        entry<RouteMapRoute> {
+            RouteMapScreen(
+                onNavigateToRoutePlanningRoute = {navigator.navigate(RoutePlanningRoute)}
+            )
+        }
+
+        entry<ForgotPasswordRoute> {
+            ForgotPasswordScreen(
+                onBack = { navigator.navigate(LoginRoute) }
             )
         }
         entry<ProfileSettingsRoute> { ProfileSettingsScreen() }

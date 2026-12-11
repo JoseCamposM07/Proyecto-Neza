@@ -11,20 +11,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
+
 @Composable
 fun HomeScreen(
-    onSettingsClick: () -> Unit
+    onNavigateToRouteMap: () -> Unit
 ) {
-    Column (
-        modifier = Modifier.fillMaxSize(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Button (
-            onClick = onSettingsClick
-        ){
-            Text("Configuración")
-        }
-        Text(text = "Home Screen", style = MaterialTheme.typography.titleLarge)
-
+    Button(onClick = onNavigateToRouteMap) {
+        Text("Mapa")
     }
 }
