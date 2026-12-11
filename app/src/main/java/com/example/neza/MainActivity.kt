@@ -61,11 +61,20 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
         }
         entry<HomeRoute> {
             HomeScreen(
-                onSettingsClick = { navigator.navigate(SettingsRoute) }
+                onSettingsClick = { navigator.navigate(SettingsRoute) },
+                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute) }
             )
         }
-        entry<RoutePlanningRoute> { RoutePlanningScreen() }
-        entry<RouteMapRoute> { RouteMapScreen() }
+        entry<RoutePlanningRoute> {
+            RoutePlanningScreen(
+                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute) }
+            )
+        }
+        entry<RouteMapRoute> {
+            RouteMapScreen(
+                onNavigateToRoutePlanningRoute = { navigator.navigate(RoutePlanningRoute) }
+            )
+        }
         entry<ForgotPasswordRoute> { ForgotPasswordScreen() }
         entry<SettingsRoute> {
             SettingsScreen(
@@ -77,7 +86,11 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
                 onNavigateToLogin = { navigator.navigate(LoginRoute) }
             )
         }
-        entry<ProfileSettingsRoute> { ProfileSettingsScreen() }
+        entry<ProfileSettingsRoute> {
+            ProfileSettingsScreen(
+                onNavigateToLogin = { navigator.navigate(LoginRoute) }
+            )
+        }
         entry<VehicleSettingsRoute> { VehicleSettingsScreen() }
         entry<LanguageSettingsRoute> { LanguageSettingsScreen() }
         entry<HelpRoute> { HelpScreen() }
