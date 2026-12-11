@@ -22,9 +22,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NezaTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    NezaNavHost(modifier = Modifier.padding(innerPadding))
-                }
+                NezaNavHost()
             }
         }
     }
@@ -63,6 +61,20 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
         }
         entry<HomeRoute> {
             HomeScreen(
+                onSettingsClick = { navigator.navigate(SettingsRoute) }
+            )
+        }
+        entry<RoutePlanningRoute> { RoutePlanningScreen() }
+        entry<RouteMapRoute> { RouteMapScreen() }
+        entry<ForgotPasswordRoute> { ForgotPasswordScreen() }
+        entry<SettingsRoute> {
+            SettingsScreen(
+                onProfileSettingsClick = { navigator.navigate(ProfileSettingsRoute) },
+                onVehicleSettingsClick = { navigator.navigate(VehicleSettingsRoute) },
+                onLanguageSettingsClick = { navigator.navigate(LanguageSettingsRoute) },
+                onHelpClick = { navigator.navigate(HelpRoute) },
+                onAboutClick = { navigator.navigate(AboutRoute) },
+                onNavigateToLogin = { navigator.navigate(LoginRoute) }
                 onNavigateToRouteMap = { navigator.navigate(RouteMapRoute)}
             )
         }
@@ -82,7 +94,6 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
                 onBack = { navigator.navigate(LoginRoute) }
             )
         }
-        entry<SettingsRoute> { SettingsScreen() }
         entry<ProfileSettingsRoute> { ProfileSettingsScreen() }
         entry<VehicleSettingsRoute> { VehicleSettingsScreen() }
         entry<LanguageSettingsRoute> { LanguageSettingsScreen() }

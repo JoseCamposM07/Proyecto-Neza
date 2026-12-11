@@ -54,7 +54,7 @@ class LoginViewModel : ViewModel() {
             }
     }
 
-    fun resetLoginSuccess() {
-        //_uiState.update { it.copy(isLoginSuccess = false) }
+    fun resetLoginViewModel() {
+        _uiState.value = LoginUiState()
     }
 }

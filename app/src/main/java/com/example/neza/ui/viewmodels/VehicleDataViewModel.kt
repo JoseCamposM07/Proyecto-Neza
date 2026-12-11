@@ -73,5 +73,7 @@ class VehicleDataViewModel : ViewModel() {
             }
     }
 
-    fun resetSuccess() = _uiState.update { it.copy(success = false) }
+    fun resetVehicleDataViewModel(){
+        _uiState.value = VehicleDataUiState()
+    }
 }
