@@ -39,14 +39,49 @@ fun NezaNavHost(modifier: Modifier = Modifier) {
     val navigator = remember { Navigator(navigationState) }
 
     val entryProvider = entryProvider {
-        entry<OnboardingRoute> { OnboardingScreen() }
-        entry<LoginRoute> { LoginScreen() }
-        entry<PersonalDataRoute> { PersonalDataScreen() }
-        entry<VehicleDataRoute> { VehicleDataScreen() }
-        entry<HomeRoute> { HomeScreen() }
-        entry<RoutePlanningRoute> { RoutePlanningScreen() }
-        entry<RouteMapRoute> { RouteMapScreen() }
-        entry<ForgotPasswordRoute> { ForgotPasswordScreen() }
+        entry<OnboardingRoute> {
+            OnboardingScreen(onNavigateToLogin = {
+                navigator.navigate(LoginRoute)
+            })
+        }
+        entry<LoginRoute> {
+            LoginScreen(
+                onNavigateToRegister = { navigator.navigate(PersonalDataRoute) },
+                onNavigateToForgotPassword = { navigator.navigate(ForgotPasswordRoute) },
+                onNavigateToHome = { navigator.navigate(HomeRoute) }
+            )
+        }
+        entry<PersonalDataRoute> {
+            PersonalDataScreen(
+                onNavigateToVehicleData = { navigator.navigate(VehicleDataRoute) }
+            )
+        }
+        entry<VehicleDataRoute> {
+            VehicleDataScreen(
+                onNavigateToHome = { navigator.navigate(HomeRoute) }
+            )
+        }
+        entry<HomeRoute> {
+            HomeScreen(
+                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute)}
+            )
+        }
+        entry<RoutePlanningRoute> {
+            RoutePlanningScreen(
+                onNavigateToRouteMap = { navigator.navigate(RouteMapRoute)}
+            )
+        }
+        entry<RouteMapRoute> {
+            RouteMapScreen(
+                onNavigateToRoutePlanningRoute = {navigator.navigate(RoutePlanningRoute)}
+            )
+        }
+
+        entry<ForgotPasswordRoute> {
+            ForgotPasswordScreen(
+                onBack = { navigator.navigate(LoginRoute) }
+            )
+        }
         entry<SettingsRoute> { SettingsScreen() }
         entry<ProfileSettingsRoute> { ProfileSettingsScreen() }
         entry<VehicleSettingsRoute> { VehicleSettingsScreen() }
